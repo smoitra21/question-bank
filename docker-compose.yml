@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  questionbank:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      # Persist the JSON database
+      - questionbank_data:/app/prisma
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+
+volumes:
+  questionbank_data:
